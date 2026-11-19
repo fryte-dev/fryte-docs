@@ -396,13 +396,13 @@
   },
   "components": {
     "schemas": {
-      "ConnectorPos": {
+      "ConnectorPosition": {
         "type": "string",
         "enum": [
           "LEFT",
           "RIGHT"
         ],
-        "title": "ConnectorPos"
+        "title": "ConnectorPosition"
       },
       "ConnectorType": {
         "type": "string",
@@ -411,6 +411,53 @@
           "CCS"
         ],
         "title": "ConnectorType"
+      },
+      "DrivingRulesRequest": {
+        "properties": {
+          "max_driving_time_stint_min": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 270.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Driving Time Stint Min",
+            "description": "Maximum continuous driving time in minutes before a mandatory break. Omit to use the tenant setting, else the default."
+          },
+          "max_driving_speed_kmh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 130.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Driving Speed Kmh",
+            "description": "Maximum driving speed in km/h; caps the speed profile of the route. Omit to use the tenant setting, else the default."
+          },
+          "use_loading_time_as_rest_time": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Use Loading Time As Rest Time",
+            "description": "Whether the stop time at intermediate stops counts as rest time toward the mandatory break. Omit to use the tenant setting, else the default."
+          }
+        },
+        "type": "object",
+        "title": "DrivingRulesRequest",
+        "description": "Driving rules for one tour; an omitted rule uses the tenant setting, else the default."
       },
       "HTTPValidationError": {
         "properties": {
@@ -860,7 +907,7 @@
           "connector_pos": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ConnectorPos"
+                "$ref": "#/components/schemas/ConnectorPosition"
               },
               {
                 "type": "null"
@@ -940,7 +987,8 @@
           "service_time_departure_min": {
             "anyOf": [
               {
-                "type": "number"
+                "type": "number",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -962,6 +1010,10 @@
             ],
             "title": "Start Time Tour",
             "description": "Start time of the tour in HH:MM:SS or ISO-8601 format. A time-only value is interpreted as today's date in UTC; a datetime without an offset is interpreted as UTC."
+          },
+          "driving_rules": {
+            "$ref": "#/components/schemas/DrivingRulesRequest",
+            "description": "Driving rules for this tour. Omitted rules use the tenant setting, else the default."
           }
         },
         "type": "object",
@@ -976,6 +1028,11 @@
         "example": {
           "battery_level_end": 0.2,
           "battery_level_start": 0.8,
+          "driving_rules": {
+            "max_driving_speed_kmh": 89,
+            "max_driving_time_stint_min": 270,
+            "use_loading_time_as_rest_time": false
+          },
           "poi_info": {
             "connector_pos": "RIGHT",
             "connector_type": [
@@ -1000,6 +1057,7 @@
               ]
             }
           ],
+          "service_time_departure_min": 15,
           "start_time_tour": "08:00:00",
           "vehicle_id": "010160700001"
         }
