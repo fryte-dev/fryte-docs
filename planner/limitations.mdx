@@ -16,6 +16,8 @@ description: Current constraints and known limitations of the Planner API.
 
 **Short stops by default:** The optimizer minimizes total tour time and may plan short "bridge" charges of only a few minutes when that is time-optimal. Set [`min_charge_duration_min`](/planner/examples/minimum-charge-duration) (0–100 minutes) to enforce a floor on charging session length.
 
+**Driving rules:** Continuous driving time per stint is capped at 270 minutes (EU 4.5 h) and speed at 130 km/h. You can tighten both per request — see [Planner settings](/planner/settings#driving-rules).
+
 **Overnight charging:** During the mandatory 11-hour overnight rest, `charge_time_min` reports the full overnight stay, not only the effective plugged-in charging time.
 
 ## Rate Limits

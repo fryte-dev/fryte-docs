@@ -1,0 +1,70 @@
+---
+title: Planner settings
+description: Tune the search corridor, minimum charging duration, driving rules and departure service time of a planner request.
+---
+
+Besides the route and vehicle, a `POST /planner/v2` request has a few optional settings. Omit any of them to use the defaults.
+
+## Query parameters
+
+| Parameter | Type | Default | Bounds | What it does |
+|---|---|---|---|---|
+| `corridor` | integer | `8000` | 1000–20000 | Search distance in meters around the route for charging stations. Values above `8000` return a warning that you should check the driving times. See [Search Corridor](/planner/examples/search-corridor). |
+| `min_charge_duration_min` | integer | `0` | 0–100 | Minimum length of a charging session in minutes. `0` means no floor. Counts pure charging time, without connect and parking overhead. See [Minimum Charging Duration](/planner/examples/minimum-charge-duration). |
+
+## Request body fields
+
+### Driving rules
+
+The optional `driving_rules` object sets the driving-time rules the planner applies to this tour. All fields are optional.
+
+| Field | Type | Bounds | What it does |
+|---|---|---|---|
+| `max_driving_time_stint_min` | number | above 0, up to 270 | Maximum continuous driving time in minutes before a mandatory break. 270 minutes is the EU limit of 4.5 hours. |
+| `max_driving_speed_kmh` | number | above 0, up to 130 | Caps the speed profile of the route. This is a single value, not a per-road-type speed. |
+| `use_loading_time_as_rest_time` | boolean | | If `true`, the stop time at intermediate stops counts as rest toward the mandatory break. |
+
+A field you omit uses the setting configured for your account, or otherwise the default: `270` minutes, `89` km/h and `false`.
+
+```bash curl
+curl -X POST "https://api.fryte.com/planner/v2?corridor=8000" \
+  -H "Authorization: Bearer <your-token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "vehicle_id": "010160700001",
+    "battery_level_start": 0.8,
+    "section_list": [
+      {
+        "start_pos": [52.3700, 4.9000],
+        "stop_pos": [53.0800, 8.8100],
+        "payload_kg": 19300
+      }
+    ],
+    "driving_rules": {
+      "max_driving_time_stint_min": 240,
+      "max_driving_speed_kmh": 80,
+      "use_loading_time_as_rest_time": true
+    }
+  }'
+```
+
+The `202` response and `GET /planner/optimizations/{id}/result` include a `driving_rules` object with the rules that were applied. It is `null` for optimizations created before driving rules were available.
+
+### Service time at departure
+
+`service_time_departure_min` (minutes, `0` or more, default `0`) is the time spent at the start before the truck leaves, for example for loading. It is added to the tour duration.
+
+```json
+{
+  "vehicle_id": "010160700001",
+  "battery_level_start": 0.8,
+  "service_time_departure_min": 15,
+  "section_list": [
+    {
+      "start_pos": [52.3700, 4.9000],
+      "stop_pos": [53.0800, 8.8100],
+      "payload_kg": 19300
+    }
+  ]
+}
+```
