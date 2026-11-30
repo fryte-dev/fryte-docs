@@ -18,6 +18,8 @@ description: Current constraints and known limitations of the Planner API.
 
 **Overnight charging:** During the mandatory 11-hour overnight rest, `charge_time_min` reports the full overnight stay, not only the effective plugged-in charging time.
 
+**Overnight stop length:** The 11-hour overnight rest starts at the next full hour after arrival. The overnight stop therefore lasts between 11 hours and 11 hours 59 minutes, and the truck always departs on a full hour. For example, a truck arriving at 13:57 departs at 01:00 (11 h 3 min), and a truck arriving at 08:18 departs at 20:00 (11 h 42 min). The battery is charged evenly over the whole stop, so the extra minutes are rest, not additional charging.
+
 ## Rate Limits
 
 Each endpoint allows **120 requests per minute** per client IP. Requests exceeding this limit receive a `429 Too Many Requests` response.

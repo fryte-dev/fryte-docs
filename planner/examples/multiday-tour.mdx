@@ -230,6 +230,11 @@ You can recognize the overnight stop by its duration: `charge_time_min` and `ser
 cover the **full ~11-hour overnight stay**, not only the effective plugged-in charging time
 (see [Limitations](/planner/limitations)). A dedicated overnight-stop field is planned.
 
+The overnight rest starts at the next full hour after arrival, so the stop lasts 11 hours plus
+the minutes until that hour (up to 59 minutes), and the truck departs on a full hour. Two overnight
+stops in one tour can therefore have different lengths — see
+[Limitations](/planner/limitations#charging-stops).
+
 <Note>
 Time windows (`opening_time`) are not considered on multi-day tours — see
 [Time Windows](/planner/examples/time-windows).
