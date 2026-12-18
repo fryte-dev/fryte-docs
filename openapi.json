@@ -762,7 +762,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "description": "The driving rules the optimizer applied (request values merged over your account settings, else the defaults). Null for optimizations created before driving rules existed."
           }
         },
@@ -776,7 +775,8 @@
           "battery_level_end",
           "qualification",
           "sections",
-          "poi_list"
+          "poi_list",
+          "driving_rules"
         ],
         "title": "OptimizationResultResponse",
         "description": "Response body for GET /planner/optimizations/{optimization_id}/result.",
@@ -818,7 +818,12 @@
             }
           ],
           "status": "succeeded",
-          "tour_id": 7615
+          "tour_id": 7615,
+          "driving_rules": {
+            "max_driving_time_stint_min": 270,
+            "max_driving_speed_kmh": 89,
+            "use_loading_time_as_rest_time": false
+          }
         }
       },
       "POIInfo": {
@@ -1134,14 +1139,14 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "description": "The driving rules the optimizer applied (request values merged over your account settings, else the defaults). Null for optimizations created before driving rules existed."
           }
         },
         "type": "object",
         "required": [
           "message",
-          "tour_id"
+          "tour_id",
+          "driving_rules"
         ],
         "title": "PlannerV2SubmitResponse",
         "description": "Response body for POST /planner/v2.",
@@ -1149,7 +1154,12 @@
           "job_id": "c3f1c944-a44c-4c07-ab52-7df7ba94024a",
           "message": "202 - Job submitted.",
           "optimization_id": 7658,
-          "tour_id": 7615
+          "tour_id": 7615,
+          "driving_rules": {
+            "max_driving_time_stint_min": 270,
+            "max_driving_speed_kmh": 89,
+            "use_loading_time_as_rest_time": false
+          }
         }
       },
       "ResultAvailableStation": {
