@@ -752,6 +752,18 @@
             ],
             "title": "Warnings",
             "description": "Advisory notes about this result that a dispatcher should check before dispatching — for example a custom search corridor, or a battery level that drops below the advisory minimum state of charge. Null when there is nothing to flag."
+          },
+          "driving_rules": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DrivingRules"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The driving rules the optimizer applied (request values merged over your account settings, else the defaults). Null for optimizations created before driving rules existed."
           }
         },
         "additionalProperties": true,
@@ -1112,6 +1124,18 @@
             ],
             "title": "Warnings",
             "description": "Warnings about the request, if any."
+          },
+          "driving_rules": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DrivingRules"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The driving rules the optimizer applied (request values merged over your account settings, else the defaults). Null for optimizations created before driving rules existed."
           }
         },
         "type": "object",
@@ -2125,6 +2149,33 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "DrivingRules": {
+        "properties": {
+          "max_driving_time_stint_min": {
+            "description": "Max driving time per stint in minutes the optimizer uses.",
+            "title": "Max Driving Time Stint Min",
+            "type": "number"
+          },
+          "max_driving_speed_kmh": {
+            "description": "Max driving speed in km/h the optimizer uses.",
+            "title": "Max Driving Speed Kmh",
+            "type": "number"
+          },
+          "use_loading_time_as_rest_time": {
+            "description": "Whether the optimizer counts loading time as rest time.",
+            "title": "Use Loading Time As Rest Time",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "max_driving_time_stint_min",
+          "max_driving_speed_kmh",
+          "use_loading_time_as_rest_time"
+        ],
+        "title": "DrivingRules",
+        "type": "object",
+        "description": "Driving rules the optimizer applied to a tour."
       }
     },
     "securitySchemes": {
